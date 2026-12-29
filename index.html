@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>Alessandro Morelli | Personal Trainer — Allenamento Femminile su Misura</title>
+  <meta
+    name="description"
+    content="Schede personalizzate e coaching online 1:1 per donne. Allenamenti sostenibili studiati sulla tua morfologia, senza diete restrittive. Anche dal vivo a Empoli."
+  />
+
+  <!-- Google Fonts: Playfair Display (Editoriale) + Inter (Pulito e leggibile) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: "#FAF8F5",
+            sand: "#F1ECE6",
+            charcoal: "#18181B",
+            muted: "#52525B",
+            berry: "#9E103D",
+            berryDark: "#7C0C30",
+            blush: "#F5E6EB",
+            hairline: "#E5DDD5"
+          },
+          fontFamily: {
+            serif: ["Playfair Display", "Georgia", "serif"],
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 18px 45px -20px rgba(24, 24, 27, 0.14)",
+            card: "0 8px 26px -12px rgba(24, 24, 27, 0.09)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       STILI BASE & OTTIMIZZAZIONE MOBILE-FIRST
+       ===================================================================== */
+    html,
+    body {
+      background-color: #FAF8F5;
+      color: #18181B;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Tipografia fluida per evitare titoli tagliati su schermi piccoli */
+    .hero-title {
+      font-size: clamp(2rem, 6.2vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 4.4vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    /* Feedback tattile sui tap mobile */
+    .tap-scale {
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tap-scale:active {
+      transform: scale(0.975);
+    }
+
+    /* Safe area per iPhone con barra inferiore */
+    .safe-bottom {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    /* Carosello swipeabile fluido su mobile, griglia a 3 colonne su desktop */
+    .mobile-carousel {
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .carousel-slide {
+      flex: 0 0 84%;
+      scroll-snap-align: center;
+    }
+    @media (min-width: 640px) {
+      .mobile-carousel {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        overflow-x: visible;
+      }
+      .carousel-slide {
+        flex: auto;
+      }
+    }
+
+    /* Nasconde scrollbar ausiliarie */
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Animazione leggera di comparsa allo scorrimento */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dettagli accordion puliti */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Evita zoom automatico su iOS Safari nei campi testo */
+    textarea,
+    input[type="text"] {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body class="font-sans text-charcoal bg-ivory selection:bg-blush selection:text-berry">
+
+  <!-- ===================================================================
+       HEADER & NAVIGAZIONE FISSA
+       =================================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/92 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Wordmark editoriale -->
+      <a href="#top" class="group flex flex-col leading-none focus:outline-none">
+        <span class="font-serif text-base sm:text-xl font-semibold tracking-tight text-charcoal group-hover:text-berry transition-colors">
+          ALESSANDRO MORELLI
+        </span>
+        <span class="mt-1 text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-berry">
+          Women's Training
+        </span>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav aria-label="Navigazione principale" class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#obiettivi" class="hover:text-berry transition-colors">Obiettivi</a>
+        <a href="#morfologie" class="hover:text-berry transition-colors">Morfologie</a>
+        <a href="#metodo" class="hover:text-berry transition-colors">Percorsi</a>
+        <a href="#chi-sono" class="hover:text-berry transition-colors">Chi sono</a>
+        <a href="#risultati" class="hover:text-berry transition-colors">Risultati</a>
+        <a href="#dubbi" class="hover:text-berry transition-colors">Dubbi</a>
+      </nav>
+
+      <!-- Azioni a destra -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openWhatsApp('Ciao Alessandro, ho visitato il tuo sito e vorrei informazioni sui tuoi percorsi online.')"
+          class="tap-scale hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-berry hover:bg-berryDark text-white text-xs font-semibold tracking-wide shadow-sm"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.97.57 3.89 1.66 5.53L2 22l4.6-1.64A9.96 9.96 0 0 0 12.03 22C17.55 22 22.03 17.52 22.03 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+          <span>Scrivimi su WhatsApp</span>
+        </button>
+
+        <!-- Bottone Menu Mobile -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Apri menu di navigazione"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="tap-scale lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-white text-charcoal"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-hairline px-4 py-4 shadow-soft">
+      <div class="flex flex-col gap-1 text-sm font-medium text-charcoal">
+        <a href="#obiettivi" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-sand">Il tuo traguardo</a>
+        <a href="#morfologie" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-sand">Ginoide &amp; Androide</a>
+        <a href="#metodo" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-sand">Come funziona &amp; Percorsi</a>
+        <a href="#chi-sono" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-sand">Chi sono</a>
+        <a href="#risultati" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-sand">Risultati &amp; Recensioni</a>
+        <a href="#dubbi" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-sand">Dubbi e Paure</a>
+      </div>
+      <div class="mt-3 pt-3 border-t border-hairline">
+        <button
+          type="button"
+          onclick="openWhatsApp('Ciao Alessandro, ho visitato il tuo sito e vorrei informazioni sui tuoi percorsi online.')"
+          class="tap-scale w-full py-3.5 px-5 rounded-full bg-berry text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm"
+        >
+          <span>Scrivimi su WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         1. HERO SECTION (Luminosa, editoriale, mobile-first)
+         =================================================================== -->
+    <section id="hero" class="pt-6 pb-10 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+
+        <!-- Colonna Testo -->
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blush text-berry text-[11px] font-semibold uppercase tracking-[0.14em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-berry"></span>
+            Coaching Online 1:1 &amp; Empoli
+          </div>
+
+          <h1 class="hero-title font-serif font-semibold text-charcoal mt-4">
+            L'allenamento cucito <span class="italic text-berry">sul tuo corpo</span>, non il contrario.
+          </h1>
+
+          <p class="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+            Schede su misura studiate esclusivamente per le donne: sostenibili, pensate per incastrarsi nella tua vita reale, senza diete restrittive e con un supporto umano sempre presente.
+          </p>
+
+          <!-- Bottoni CTA -->
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onclick="openWhatsApp('Ciao Alessandro, vorrei capire qual è il percorso di allenamento più adatto a me.')"
+              class="tap-scale w-full sm:w-auto px-6 py-3.5 rounded-full bg-berry hover:bg-berryDark text-white text-sm font-semibold shadow-card flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.97.57 3.89 1.66 5.53L2 22l4.6-1.64A9.96 9.96 0 0 0 12.03 22C17.55 22 22.03 17.52 22.03 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+              </svg>
+              <span>Scrivimi su WhatsApp</span>
+            </button>
+
+            <a
+              href="#obiettivi"
+              class="tap-scale w-full sm:w-auto px-6 py-3.5 rounded-full bg-white hover:bg-sand border border-hairline text-charcoal text-sm font-semibold text-center"
+            >
+              Scopri il percorso
+            </a>
+          </div>
+
+          <!-- 3 punti di fiducia rapidi -->
+          <div class="mt-6 pt-5 border-t border-hairline grid grid-cols-3 gap-2 text-center sm:text-left">
+            <div>
+              <p class="font-serif text-base sm:text-lg font-semibold text-charcoal">Solo Donne</p>
+              <p class="text-[11px] sm:text-xs text-muted mt-0.5">Focus totale femminile</p>
+            </div>
+            <div>
+              <p class="font-serif text-base sm:text-lg font-semibold text-charcoal">100% su misura</p>
+              <p class="text-[11px] sm:text-xs text-muted mt-0.5">Nessuna scheda copia-incolla</p>
+            </div>
+            <div>
+              <p class="font-serif text-base sm:text-lg font-semibold text-charcoal">Zero diete</p>
+              <p class="text-[11px] sm:text-xs text-muted mt-0.5">Allenamenti sostenibili</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonna Foto Alessandro (legge img/Alessandro-hero.jpeg o .jpg / .png) -->
+        <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[350px] sm:max-w-[430px] aspect-square rounded-3xl overflow-hidden bg-[#050507] border border-hairline shadow-soft">
+            <img
+              id="hero-main-img"
+              src="img/Alessandro-hero.jpeg"
+              alt="Alessandro Morelli — Personal Trainer specializzato in allenamento femminile"
+              onerror="this.dataset.loadFailed='1';"
+              class="w-full h-full object-cover object-top"
+            />
+
+            <!-- Badge editoriale discreto in basso -->
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:right-auto pointer-events-none">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-charcoal/80 backdrop-blur-md border border-white/15 text-white">
+                <span class="w-2 h-2 rounded-full bg-berry shrink-0"></span>
+                <div class="leading-tight">
+                  <p class="text-xs font-semibold">Alessandro Morelli</p>
+                  <p class="text-[10px] text-zinc-300">Personal Trainer • Online &amp; Empoli</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pulsante di anteprima (compare SOLO se la foto locale non viene trovata) -->
+            <div id="hero-photo-picker" class="hidden absolute top-3 right-3">
+              <label
+                for="hero-photo-input"
+                class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-charcoal text-[11px] font-semibold shadow-sm"
+              >
+                <span>+ Carica foto</span>
+              </label>
+            </div>
+            <input id="hero-photo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. IL TUO TRAGUARDO (Selettore interattivo — senza sedute/minuti/luogo)
+         =================================================================== -->
+    <section id="obiettivi" class="py-10 sm:py-16 bg-sand border-y border-hairline/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Scegli il tuo percorso</p>
+          <h2 class="section-title font-serif font-semibold text-charcoal mt-2">
+            Qual è il tuo traguardo oggi?
+          </h2>
+          <p class="mt-2.5 text-sm text-muted">
+            Tocca l'obiettivo più vicino a ciò che desideri per scoprire come costruisco la tua scheda su misura.
+          </p>
+        </div>
+
+        <!-- Tab Obiettivi: griglia 2x2 su mobile, 4 colonne su desktop -->
+        <div role="tablist" aria-label="Obiettivi di allenamento" class="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 reveal">
+          <button
+            type="button"
+            role="tab"
+            data-goal="tonificazione"
+            aria-selected="true"
+            class="goal-tab tap-scale px-3 py-3.5 sm:py-4 rounded-2xl border text-center font-semibold text-xs sm:text-sm bg-berry text-white border-berry shadow-sm"
+          >
+            Tonificazione
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-goal="dimagrimento"
+            aria-selected="false"
+            class="goal-tab tap-scale px-3 py-3.5 sm:py-4 rounded-2xl border text-center font-semibold text-xs sm:text-sm bg-white text-charcoal border-hairline hover:border-berry/40"
+          >
+            Dimagrimento
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-goal="massa"
+            aria-selected="false"
+            class="goal-tab tap-scale px-3 py-3.5 sm:py-4 rounded-2xl border text-center font-semibold text-xs sm:text-sm bg-white text-charcoal border-hairline hover:border-berry/40"
+          >
+            Massa &amp; Glutei
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-goal="ripartenza"
+            aria-selected="false"
+            class="goal-tab tap-scale px-3 py-3.5 sm:py-4 rounded-2xl border text-center font-semibold text-xs sm:text-sm bg-white text-charcoal border-hairline hover:border-berry/40"
+          >
+            Ripartenza
+          </button>
+        </div>
+
+        <!-- Box Dettaglio Obiettivo (popolato via JS) -->
+        <div id="goal-card" class="mt-5 sm:mt-6 bg-white rounded-3xl border border-hairline p-5 sm:p-8 shadow-card reveal">
+          <!-- Contenuto dinamico generato dallo script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. STUDIO DELLA MORFOLOGIA (Solo Ginoide e Androide)
+         =================================================================== -->
+    <section id="morfologie" class="py-10 sm:py-16 bg-ivory">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Il metodo che fa la differenza</p>
+          <h2 class="section-title font-serif font-semibold text-charcoal mt-2">
+            Ginoide o Androide: ogni corpo vuole il suo lavoro
+          </h2>
+          <p class="mt-2.5 text-sm text-muted">
+            Una scheda standard tratta tutte allo stesso modo. Io parto dalla tua conformazione per migliorare armonia, circolazione e risultati reali.
+          </p>
+        </div>
+
+        <!-- Griglia simmetrica a 2 colonne -->
+        <div class="mt-7 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch reveal">
+
+          <!-- BOX 1: MORFOLOGIA GINOIDE -->
+          <article class="bg-white rounded-3xl border border-hairline p-5 sm:p-7 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-blush text-berry text-[10px] font-semibold uppercase tracking-[0.14em]">
+                    Prevalenza parte inferiore
+                  </span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-2.5">
+                    Morfologia Ginoide
+                  </h3>
+                </div>
+                <!-- Icona SVG minimalista Ginoide -->
+                <div class="w-12 h-12 rounded-2xl bg-sand border border-hairline/80 flex items-center justify-center shrink-0 text-berry" aria-hidden="true">
+                  <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="16" cy="6" r="2.2" />
+                    <path d="M12.5 11.5c1.2-.8 5.8-.8 7 0l-1 4.5c2.2 2.2 3.3 5 2.4 8.5-.4 1.6-1.9 2.5-4.9 2.5s-4.5-.9-4.9-2.5c-.9-3.5.2-6.3 2.4-8.5l-1-4.5z" />
+                  </svg>
+                </div>
+              </div>
+
+              <p class="mt-3.5 text-sm text-muted leading-relaxed">
+                Tendenza ad accumulare su fianchi, glutei e cosce, spesso accompagnata da ritenzione idrica, gambe pesanti e microcircolo sensibile.
+              </p>
+
+              <div class="mt-4 space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-ivory border border-hairline">
+                  <p class="font-semibold text-charcoal">L'errore più comune</p>
+                  <p class="text-muted mt-1 leading-relaxed">
+                    Esagerare con circuiti sfinenti per le gambe o cardio ad alto impatto che aumentano infiammazione e gonfiore.
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blush/55 border border-berry/15">
+                  <p class="font-semibold text-berry">Come imposto la scheda</p>
+                  <p class="text-charcoal/90 mt-1 leading-relaxed">
+                    Alternanza mirata tra parte alta e bassa (metodo PHA) per favorire il ritorno venoso, stimolare i glutei senza infiammare e valorizzare spalle e schiena.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BOX 2: MORFOLOGIA ANDROIDE -->
+          <article class="bg-white rounded-3xl border border-hairline p-5 sm:p-7 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-blush text-berry text-[10px] font-semibold uppercase tracking-[0.14em]">
+                    Prevalenza parte superiore
+                  </span>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-2.5">
+                    Morfologia Androide
+                  </h3>
+                </div>
+                <!-- Icona SVG minimalista Androide -->
+                <div class="w-12 h-12 rounded-2xl bg-sand border border-hairline/80 flex items-center justify-center shrink-0 text-berry" aria-hidden="true">
+                  <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="16" cy="6" r="2.2" />
+                    <path d="M10.5 11.5c1.8-1 9.2-1 11 0 .9 3 .4 6.5-1.5 9-.8 1-1.3 3.2-1.5 6.5h-5c-.2-3.3-.7-5.5-1.5-6.5-1.9-2.5-2.4-6-1.5-9z" />
+                  </svg>
+                </div>
+              </div>
+
+              <p class="mt-3.5 text-sm text-muted leading-relaxed">
+                Tendenza ad accumulare soprattutto su addome e tronco, con gambe tendenzialmente più snelle e maggiore sensibilità a stress e cortisolo.
+              </p>
+
+              <div class="mt-4 space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-ivory border border-hairline">
+                  <p class="font-semibold text-charcoal">L'errore più comune</p>
+                  <p class="text-muted mt-1 leading-relaxed">
+                    Allenamenti troppo lunghi o centinaia di addominali al giorno, che aumentano lo stress senza rimodellare il punto vita.
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blush/55 border border-berry/15">
+                  <p class="font-semibold text-berry">Come imposto la scheda</p>
+                  <p class="text-charcoal/90 mt-1 leading-relaxed">
+                    Lavoro di forza mirato su glutei e gambe per dare proporzione, sedute efficaci a basso stress e focus su metabolismo e postura.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. COME FUNZIONA & PERCORSI ONLINE 1:1
+         =================================================================== -->
+    <section id="metodo" class="py-10 sm:py-16 bg-sand border-y border-hairline/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Coaching Online 1:1</p>
+          <h2 class="section-title font-serif font-semibold text-charcoal mt-2">
+            Semplice da iniziare, facile da mantenere
+          </h2>
+          <p class="mt-2.5 text-sm text-muted">
+            Un percorso guidato passo dopo passo, pensato per donne impegnate che vogliono risultati veri senza stravolgere la propria giornata.
+          </p>
+        </div>
+
+        <!-- 3 Step -->
+        <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 reveal">
+          <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-6 flex md:flex-col items-start gap-3.5">
+            <span class="w-9 h-9 rounded-full bg-blush text-berry font-serif font-semibold text-sm flex items-center justify-center shrink-0">01</span>
+            <div>
+              <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal">Conosciamoci davvero</h3>
+              <p class="mt-1 text-xs sm:text-sm text-muted leading-relaxed">
+                Analizziamo la tua struttura, il tuo punto di partenza, i tuoi impegni e qualsiasi dubbio tu abbia.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-6 flex md:flex-col items-start gap-3.5">
+            <span class="w-9 h-9 rounded-full bg-blush text-berry font-serif font-semibold text-sm flex items-center justify-center shrink-0">02</span>
+            <div>
+              <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal">La tua scheda su misura</h3>
+              <p class="mt-1 text-xs sm:text-sm text-muted leading-relaxed">
+                Costruisco un programma calibrato su di te, sostenibile e chiaro in ogni esercizio, senza sfinirti.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-hairline p-4 sm:p-6 flex md:flex-col items-start gap-3.5">
+            <span class="w-9 h-9 rounded-full bg-blush text-berry font-serif font-semibold text-sm flex items-center justify-center shrink-0">03</span>
+            <div>
+              <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal">Check &amp; Supporto 1:1</h3>
+              <p class="mt-1 text-xs sm:text-sm text-muted leading-relaxed">
+                Restiamo in contatto su WhatsApp per correggere, adattare il lavoro e sostenerci quando serve.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Formule di Scheda / Percorso (senza prezzi, su richiesta WhatsApp) -->
+        <div class="mt-7 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch reveal">
+          <!-- Formula 1 -->
+          <div class="bg-white rounded-3xl border border-hairline p-5 sm:p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Per iniziare</p>
+              <h3 class="font-serif text-xl font-semibold text-charcoal mt-1.5">Scheda Personalizzata</h3>
+              <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
+                Ideale se vuoi provare il metodo con un programma studiato apposta per la tua struttura.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-charcoal/90">
+                <li class="flex items-start gap-2"><span class="text-berry font-bold">•</span><span>Analisi iniziale personalizzata</span></li>
+                <li class="flex items-start gap-2"><span class="text-berry font-bold">•</span><span>Scheda 100% su misura per te</span></li>
+                <li class="flex items-start gap-2"><span class="text-berry font-bold">•</span><span>Supporto diretto per partire serena</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="openWhatsApp('Ciao Alessandro, vorrei informazioni sulla Scheda Personalizzata.')"
+              class="tap-scale mt-6 w-full py-3 px-4 rounded-full border border-berry text-berry hover:bg-blush text-xs sm:text-sm font-semibold"
+            >
+              Richiedi info su WhatsApp
+            </button>
+          </div>
+
+          <!-- Formula 2 (Consigliata) -->
+          <div class="bg-charcoal text-white rounded-3xl border border-charcoal p-5 sm:p-6 shadow-soft flex flex-col justify-between relative">
+            <span class="absolute -top-3 right-5 px-3 py-1 rounded-full bg-berry text-white text-[10px] font-semibold uppercase tracking-[0.14em]">
+              Più scelto
+            </span>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-blush/80">Trasformazione guidata</p>
+              <h3 class="font-serif text-xl font-semibold text-white mt-1.5">Percorso 3 Mesi</h3>
+              <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Il giusto orizzonte per costruire costanza, vedere il corpo cambiare e sentirti accompagnata.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-zinc-100">
+                <li class="flex items-start gap-2"><span class="text-blush font-bold">•</span><span>Progressione e aggiornamenti scheda</span></li>
+                <li class="flex items-start gap-2"><span class="text-blush font-bold">•</span><span>Check periodici su progressi e tecnica</span></li>
+                <li class="flex items-start gap-2"><span class="text-blush font-bold">•</span><span>Supporto costante su WhatsApp</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="openWhatsApp('Ciao Alessandro, vorrei informazioni sul Percorso Online di 3 Mesi.')"
+              class="tap-scale mt-6 w-full py-3 px-4 rounded-full bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-semibold"
+            >
+              Richiedi info su WhatsApp
+            </button>
+          </div>
+
+          <!-- Formula 3 -->
+          <div class="bg-white rounded-3xl border border-hairline p-5 sm:p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Cambiamento duraturo</p>
+              <h3 class="font-serif text-xl font-semibold text-charcoal mt-1.5">Percorso 6 Mesi</h3>
+              <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
+                Per chi vuole un vero cambio di stile di vita e un lavoro completo sul proprio corpo nel tempo.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-charcoal/90">
+                <li class="flex items-start gap-2"><span class="text-berry font-bold">•</span><span>Programmazione completa a fasi</span></li>
+                <li class="flex items-start gap-2"><span class="text-berry font-bold">•</span><span>Adattamenti continui ai tuoi ritmi</span></li>
+                <li class="flex items-start gap-2"><span class="text-berry font-bold">•</span><span>Affiancamento prioritario 1:1</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onclick="openWhatsApp('Ciao Alessandro, vorrei informazioni sul Percorso Online di 6 Mesi.')"
+              class="tap-scale mt-6 w-full py-3 px-4 rounded-full border border-berry text-berry hover:bg-blush text-xs sm:text-sm font-semibold"
+            >
+              Richiedi info su WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Nota Empoli dal vivo -->
+        <div class="mt-5 sm:mt-6 bg-white/85 rounded-2xl border border-hairline px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 reveal">
+          <div class="text-xs sm:text-sm text-charcoal">
+            <span class="font-semibold text-berry">Sei di Empoli o dintorni?</span>
+            <span class="text-muted"> Oltre al coaching online, sono disponibile anche per lezioni 1:1 dal vivo in palestra a Empoli.</span>
+          </div>
+          <button
+            type="button"
+            onclick="openWhatsApp('Ciao Alessandro, sono della zona di Empoli e vorrei info sulle lezioni 1:1 dal vivo.')"
+            class="tap-scale shrink-0 text-xs font-semibold text-berry underline underline-offset-4 hover:text-berryDark"
+          >
+            Chiedi disponibilità →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. CHI SONO (Editoriale centrato, SENZA foto)
+         =================================================================== -->
+    <section id="chi-sono" class="py-10 sm:py-16 bg-ivory">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center reveal">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Chi c'è dietro il percorso</p>
+        <h2 class="section-title font-serif font-semibold text-charcoal mt-2">
+          Più di una scheda: una persona che ti ascolta davvero
+        </h2>
+
+        <div class="mt-5 space-y-3.5 text-sm sm:text-base text-muted leading-relaxed">
+          <p>
+            Sono <strong class="font-semibold text-charcoal">Alessandro Morelli</strong> e da anni alleno esclusivamente donne, online in tutta Italia e dal vivo a Empoli. Ho scelto di dedicarmi solo all'universo femminile perché il corpo — e la vita — di una donna meritano cura, studio e rispetto.
+          </p>
+          <p>
+            Chi lavora con me sa che non trova un trainer freddo o giudicante: puoi scrivermi se un esercizio non ti convince, ma anche quando hai avuto una giornata storta e fai fatica a trovare le energie. L'allenamento deve farti sentire più forte e serena, mai in colpa.
+          </p>
+        </div>
+
+        <!-- 3 Valori chiave compatti -->
+        <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+          <div class="p-4 rounded-2xl bg-sand/70 border border-hairline">
+            <p class="font-serif text-base font-semibold text-charcoal">Empatia reale</p>
+            <p class="mt-1 text-xs text-muted leading-relaxed">Un confronto umano e costante, anche fuori dalla sala pesi.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sand/70 border border-hairline">
+            <p class="font-serif text-base font-semibold text-charcoal">Cura &amp; Studio</p>
+            <p class="mt-1 text-xs text-muted leading-relaxed">Ogni scheda nasce dalla tua struttura, mai da modelli copiati.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sand/70 border border-hairline">
+            <p class="font-serif text-base font-semibold text-charcoal">Sostenibilità</p>
+            <p class="mt-1 text-xs text-muted leading-relaxed">Allenamenti concreti, gestibili nella vita vera e senza diete estreme.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. RISULTATI PRIMA / DOPO + TESTIMONIANZE (Strategia B: zero cookie IG)
+         =================================================================== -->
+    <section id="risultati" class="py-10 sm:py-16 bg-sand border-y border-hairline/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Risultati reali</p>
+          <h2 class="section-title font-serif font-semibold text-charcoal mt-2">
+            Percorsi veri, senza estremismi
+          </h2>
+          <p class="mt-2 text-sm text-muted">
+            Costanza, tecnica e schede personalizzate: guarda alcuni risultati reali pubblicati sul profilo Instagram.
+          </p>
+        </div>
+
+        <!-- Card Foto Prima / Dopo (legge img/prima-dopo-1, -2, -3 in .jpeg, .jpg o .png) -->
+        <div class="mt-6 sm:mt-10 reveal">
+          <div id="results-carousel" class="mobile-carousel no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 items-stretch">
+
+            <!-- RISULTATO 1 -->
+            <article class="carousel-slide bg-white rounded-3xl border border-hairline p-3 sm:p-3.5 shadow-card flex flex-col justify-between">
+              <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-sand border border-hairline/70">
+                <img
+                  id="pd-1-img"
+                  src="img/prima-dopo-1.jpeg"
+                  alt="Risultato percorso coaching online 1:1 — Prima e Dopo 01"
+                  onerror="this.dataset.loadFailed='1';"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ivory/90 backdrop-blur-sm border border-hairline text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal pointer-events-none">
+                  Prima &amp; Dopo 01
+                </span>
+                <div id="pd-1-picker" class="hidden absolute bottom-3 right-3">
+                  <label for="pd-1-input" class="cursor-pointer inline-flex items-center px-3 py-1.5 rounded-full bg-white/95 text-charcoal text-[11px] font-semibold shadow-sm">
+                    + Carica foto
+                  </label>
+                </div>
+                <input id="pd-1-input" type="file" accept="image/*" class="hidden" />
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-muted">Coaching 1:1</span>
+                <a
+                  href="https://www.instagram.com/p/Dd9SdPeioml/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-berry hover:text-berryDark transition-colors"
+                >
+                  Guarda il post su Instagram →
+                </a>
+              </div>
+            </article>
+
+            <!-- RISULTATO 2 -->
+            <article class="carousel-slide bg-white rounded-3xl border border-hairline p-3 sm:p-3.5 shadow-card flex flex-col justify-between">
+              <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-sand border border-hairline/70">
+                <img
+                  id="pd-2-img"
+                  src="img/prima-dopo-2.jpeg"
+                  alt="Risultato percorso coaching online 1:1 — Prima e Dopo 02"
+                  onerror="this.dataset.loadFailed='1';"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ivory/90 backdrop-blur-sm border border-hairline text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal pointer-events-none">
+                  Prima &amp; Dopo 02
+                </span>
+                <div id="pd-2-picker" class="hidden absolute bottom-3 right-3">
+                  <label for="pd-2-input" class="cursor-pointer inline-flex items-center px-3 py-1.5 rounded-full bg-white/95 text-charcoal text-[11px] font-semibold shadow-sm">
+                    + Carica foto
+                  </label>
+                </div>
+                <input id="pd-2-input" type="file" accept="image/*" class="hidden" />
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-muted">Coaching 1:1</span>
+                <a
+                  href="https://www.instagram.com/p/DU6DF7FCuaT/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-berry hover:text-berryDark transition-colors"
+                >
+                  Guarda il post su Instagram →
+                </a>
+              </div>
+            </article>
+
+            <!-- RISULTATO 3 -->
+            <article class="carousel-slide bg-white rounded-3xl border border-hairline p-3 sm:p-3.5 shadow-card flex flex-col justify-between">
+              <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-sand border border-hairline/70">
+                <img
+                  id="pd-3-img"
+                  src="img/prima-dopo-3.jpeg"
+                  alt="Risultato percorso coaching online 1:1 — Prima e Dopo 03"
+                  onerror="this.dataset.loadFailed='1';"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ivory/90 backdrop-blur-sm border border-hairline text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal pointer-events-none">
+                  Prima &amp; Dopo 03
+                </span>
+                <div id="pd-3-picker" class="hidden absolute bottom-3 right-3">
+                  <label for="pd-3-input" class="cursor-pointer inline-flex items-center px-3 py-1.5 rounded-full bg-white/95 text-charcoal text-[11px] font-semibold shadow-sm">
+                    + Carica foto
+                  </label>
+                </div>
+                <input id="pd-3-input" type="file" accept="image/*" class="hidden" />
+              </div>
+              <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-muted">Coaching 1:1</span>
+                <a
+                  href="https://www.instagram.com/p/DbvlsH0CrVA/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-berry hover:text-berryDark transition-colors"
+                >
+                  Guarda il post su Instagram →
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Indicatori carosello Risultati (solo mobile) -->
+          <div id="results-dots" class="mt-4 flex sm:hidden items-center justify-center gap-2" aria-hidden="true">
+            <span class="w-5 h-1.5 rounded-full bg-berry transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-hairline transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-hairline transition-all"></span>
+          </div>
+        </div>
+
+        <!-- LE LORO PAROLE (Testimonianze scritte) -->
+        <div class="mt-10 sm:mt-14 reveal">
+          <div class="flex items-end justify-between mb-4">
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">Le loro parole</h3>
+            <span class="text-[11px] text-muted sm:hidden">Scorri →</span>
+          </div>
+
+          <div id="reviews-carousel" class="mobile-carousel no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 items-stretch">
+            <blockquote class="carousel-slide bg-white rounded-3xl border border-hairline p-5 shadow-card flex flex-col justify-between">
+              <p class="text-sm text-charcoal/90 leading-relaxed">
+                "Avevo il terrore di ingrossare le gambe e mollavo sempre dopo un mese. Con Alessandro mi alleno con piacere, le gambe sono più leggere e finalmente vedo la forma cambiare."
+              </p>
+              <footer class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs">
+                <span class="font-semibold text-charcoal">Chiara M.</span>
+                <span class="text-berry font-medium">Percorso Online</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="carousel-slide bg-white rounded-3xl border border-hairline p-5 shadow-card flex flex-col justify-between">
+              <p class="text-sm text-charcoal/90 leading-relaxed">
+                "La differenza enorme è il lato umano. Anche nelle settimane piene di lavoro non mi sono mai sentita lasciata sola o giudicata: adatti sempre tutto alla mia vita."
+              </p>
+              <footer class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs">
+                <span class="font-semibold text-charcoal">Martina R.</span>
+                <span class="text-berry font-medium">Percorso 6 Mesi</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="carousel-slide bg-white rounded-3xl border border-hairline p-5 shadow-card flex flex-col justify-between">
+              <p class="text-sm text-charcoal/90 leading-relaxed">
+                "Allenamenti concreti e mai estenuanti. Per la prima volta riesco a essere costante senza diete assurde e mi sento molto più forte, tonica e sicura di me."
+              </p>
+              <footer class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-xs">
+                <span class="font-semibold text-charcoal">Giulia T.</span>
+                <span class="text-berry font-medium">Online &amp; Empoli</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Indicatori carosello Recensioni (solo mobile) -->
+          <div id="reviews-dots" class="mt-4 flex sm:hidden items-center justify-center gap-2" aria-hidden="true">
+            <span class="w-5 h-1.5 rounded-full bg-berry transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-hairline transition-all"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-hairline transition-all"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. DUBBI, PAURE & BOX INTERATTIVO WHATSAPP
+         =================================================================== -->
+    <section id="dubbi" class="py-10 sm:py-16 bg-ivory">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry">Sfatiamo i falsi miti</p>
+          <h2 class="section-title font-serif font-semibold text-charcoal mt-2">
+            Dubbi prima di iniziare?
+          </h2>
+          <p class="mt-2 text-sm text-muted">
+            Le 3 paure che sento più spesso — e uno spazio diretto per scrivermi la tua.
+          </p>
+        </div>
+
+        <!-- Accordion 3 dubbi universali -->
+        <div class="mt-6 space-y-3 reveal">
+          <details class="group bg-white rounded-2xl border border-hairline p-4 sm:p-5 shadow-card">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif text-base sm:text-lg font-semibold text-charcoal">
+              <span>I pesi mi faranno ingrossare?</span>
+              <svg class="accordion-chevron w-5 h-5 text-berry shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-hairline text-xs sm:text-sm text-muted leading-relaxed">
+              No. La fisiologia femminile non porta a "ingrossare" come molti temono: allenarti con i giusti carichi rende il corpo più compatto, armonico e tonico, migliorando postura e metabolismo.
+            </p>
+          </details>
+
+          <details class="group bg-white rounded-2xl border border-hairline p-4 sm:p-5 shadow-card">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif text-base sm:text-lg font-semibold text-charcoal">
+              <span>Allenarmi peggiorerà cellulite e ritenzione?</span>
+              <svg class="accordion-chevron w-5 h-5 text-berry shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-hairline text-xs sm:text-sm text-muted leading-relaxed">
+              Solo gli allenamenti sbagliati ed eccessivamente infiammatori peggiorano il gonfiore. Una scheda calibrata sulla tua circolazione aiuta invece a drenare e migliorare l'aspetto di gambe e glutei.
+            </p>
+          </details>
+
+          <details class="group bg-white rounded-2xl border border-hairline p-4 sm:p-5 shadow-card">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-serif text-base sm:text-lg font-semibold text-charcoal">
+              <span>Ho poco tempo, riuscirò a essere costante?</span>
+              <svg class="accordion-chevron w-5 h-5 text-berry shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-hairline text-xs sm:text-sm text-muted leading-relaxed">
+              Sì, perché costruiamo il percorso attorno ai tuoi impegni reali. Gli allenamenti non sono estenuanti e non devi vivere in palestra per ottenere risultati visibili.
+            </p>
+          </details>
+        </div>
+
+        <!-- BOX INTERATTIVO "PARLANE CON ME" -->
+        <div class="mt-7 sm:mt-9 bg-blush/55 rounded-3xl border border-berry/20 p-5 sm:p-8 shadow-card reveal">
+          <div class="text-center max-w-lg mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full bg-white text-berry text-[10px] font-semibold uppercase tracking-[0.16em]">
+              Spazio aperto • Zero impegno
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-2.5">
+              Qual è il tuo dubbio? Parlane con me
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-muted">
+              Scegli un tema rapido o scrivi liberamente cosa ti frena: il messaggio arriva direttamente a me su WhatsApp.
+            </p>
+          </div>
+
+          <!-- Tag rapidi -->
+          <div class="mt-5 flex flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              data-doubt="Ho paura di gonfiare o ingrossare le gambe allenandomi."
+              class="doubt-chip tap-scale px-3.5 py-2 rounded-full bg-white border border-hairline hover:border-berry text-xs font-medium text-charcoal"
+            >
+              Paura di gonfiarmi
+            </button>
+            <button
+              type="button"
+              data-doubt="Soffro di ritenzione idrica e cellulite e non so come allenarmi."
+              class="doubt-chip tap-scale px-3.5 py-2 rounded-full bg-white border border-hairline hover:border-berry text-xs font-medium text-charcoal"
+            >
+              Ritenzione &amp; cellulite
+            </button>
+            <button
+              type="button"
+              data-doubt="Non mi alleno da tempo e non so proprio da dove iniziare."
+              class="doubt-chip tap-scale px-3.5 py-2 rounded-full bg-white border border-hairline hover:border-berry text-xs font-medium text-charcoal"
+            >
+              Non so da dove iniziare
+            </button>
+            <button
+              type="button"
+              data-doubt="Ho giornate molto piene e temo di non riuscire a essere costante."
+              class="doubt-chip tap-scale px-3.5 py-2 rounded-full bg-white border border-hairline hover:border-berry text-xs font-medium text-charcoal"
+            >
+              Ho poco tempo
+            </button>
+          </div>
+
+          <!-- Campo testo libero + invio WhatsApp -->
+          <div class="mt-4 max-w-xl mx-auto">
+            <label for="doubt-textarea" class="sr-only">Scrivi il tuo dubbio per Alessandro</label>
+            <textarea
+              id="doubt-textarea"
+              rows="3"
+              placeholder="Scrivi qui il tuo dubbio o raccontami da dove parti..."
+              class="w-full rounded-2xl bg-white border border-hairline focus:border-berry focus:ring-2 focus:ring-berry/15 focus:outline-none p-3.5 text-charcoal placeholder:text-muted/70 resize-none"
+            ></textarea>
+
+            <!-- Messaggio di avviso inline (nessun alert() del browser) -->
+            <p id="doubt-feedback" class="hidden mt-2 text-xs font-medium text-berry text-center"></p>
+
+            <button
+              id="send-doubt-btn"
+              type="button"
+              class="tap-scale mt-3 w-full py-3.5 px-6 rounded-full bg-berry hover:bg-berryDark text-white text-sm font-semibold shadow-card flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.97.57 3.89 1.66 5.53L2 22l4.6-1.64A9.96 9.96 0 0 0 12.03 22C17.55 22 22.03 17.52 22.03 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+              </svg>
+              <span>Invia il tuo dubbio ad Alessandro</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER & DATI LEGALI
+       =================================================================== -->
+  <footer id="site-footer" class="bg-charcoal text-white pt-12 pb-24 sm:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <!-- Colonna 1: Brand -->
+        <div>
+          <p class="font-serif text-lg font-semibold tracking-tight">ALESSANDRO MORELLI</p>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-blush mt-1">Women's Training</p>
+          <p class="mt-3 text-xs text-zinc-400 leading-relaxed max-w-xs">
+            Schede personalizzate e coaching online 1:1 dedicati esclusivamente alle donne. Allenamenti sostenibili, studio della morfologia e supporto umano reale.
+          </p>
+        </div>
+
+        <!-- Colonna 2: Contatti -->
+        <div>
+          <h4 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-blush">Contatti &amp; Social</h4>
+          <ul class="mt-3 space-y-2.5 text-xs text-zinc-300">
+            <li>Empoli (FI) &amp; Online in tutta Italia</li>
+            <li>
+              <a href="mailto:alemorellipt@gmail.com" class="hover:text-white transition-colors">
+                alemorellipt@gmail.com
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/alessandro_morelli_pt/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-white transition-colors"
+              >
+                Instagram: @alessandro_morelli_pt
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                onclick="openWhatsApp('Ciao Alessandro, ti scrivo dal sito per avere maggiori informazioni.')"
+                class="text-blush hover:text-white font-semibold transition-colors"
+              >
+                Scrivimi su WhatsApp →
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Colonna 3: Informazioni Legali -->
+        <div>
+          <h4 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-blush">Informazioni Legali</h4>
+          <p class="mt-3 text-[11px] text-zinc-400 leading-relaxed">
+            Alessandro Morelli — Personal Trainer<br />
+            P.IVA: 07237260489 • Empoli (FI)<br />
+            I programmi proposti riguardano l'attività motoria personalizzata e non sostituiscono visite mediche, fisioterapiche o piani alimentari/dietetici.
+          </p>
+          <div class="mt-3 flex items-center gap-3 text-[11px] text-zinc-300">
+            <button type="button" onclick="openLegalModal('privacy')" class="underline underline-offset-4 hover:text-white">
+              Privacy Policy
+            </button>
+            <span class="text-zinc-600">•</span>
+            <button type="button" onclick="openLegalModal('cookie')" class="underline underline-offset-4 hover:text-white">
+              Cookie Policy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-500">
+        <p>© <span id="current-year">2026</span> Alessandro Morelli. Tutti i diritti riservati.</p>
+        <p>Coaching Online 1:1 &amp; Personal Training Femminile</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       BARRA STICKY SMART SOLO MOBILE (si nasconde in Hero, Dubbi e Footer)
+       =================================================================== -->
+  <div
+    id="mobile-sticky-bar"
+    class="sm:hidden fixed bottom-0 left-0 right-0 z-40 translate-y-full opacity-0 pointer-events-none transition-all duration-300 bg-ivory/95 backdrop-blur-md border-t border-hairline px-4 pt-3 safe-bottom shadow-soft"
+  >
+    <div class="flex items-center justify-between gap-3">
+      <div class="leading-tight">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-berry">Coaching 1:1</p>
+        <p class="text-xs font-semibold text-charcoal">Alessandro Morelli</p>
+      </div>
+      <button
+        type="button"
+        onclick="openWhatsApp('Ciao Alessandro, vorrei informazioni sui tuoi percorsi personalizzati.')"
+        class="tap-scale px-4 py-2.5 rounded-full bg-berry text-white text-xs font-semibold shadow-sm flex items-center gap-1.5"
+      >
+        <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.97.57 3.89 1.66 5.53L2 22l4.6-1.64A9.96 9.96 0 0 0 12.03 22C17.55 22 22.03 17.52 22.03 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+        </svg>
+        <span>Scrivimi su WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTONE FLOATING WHATSAPP SOLO DESKTOP -->
+  <button
+    type="button"
+    onclick="openWhatsApp('Ciao Alessandro, vorrei informazioni sui tuoi percorsi online.')"
+    aria-label="Contatta Alessandro su WhatsApp"
+    class="tap-scale hidden sm:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2 px-4 py-3 rounded-full bg-berry hover:bg-berryDark text-white text-xs font-semibold shadow-soft"
+  >
+    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.97.57 3.89 1.66 5.53L2 22l4.6-1.64A9.96 9.96 0 0 0 12.03 22C17.55 22 22.03 17.52 22.03 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </button>
+
+  <!-- ===================================================================
+       MODALE PRIVACY & COOKIE POLICY
+       =================================================================== -->
+  <div
+    id="legal-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-modal-title"
+    class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-soft relative border border-hairline">
+      <button
+        id="legal-modal-close"
+        type="button"
+        aria-label="Chiudi informativa"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-sand flex items-center justify-center text-muted hover:text-charcoal text-lg"
+      >
+        ✕
+      </button>
+      <h3 id="legal-modal-title" class="font-serif text-xl font-semibold text-charcoal pr-8">
+        Informativa
+      </h3>
+      <div id="legal-modal-body" class="mt-4 text-xs sm:text-sm text-muted space-y-3 max-h-[60vh] overflow-y-auto pr-1 leading-relaxed">
+        <!-- Popolato via JS -->
+      </div>
+      <button
+        id="legal-modal-ok"
+        type="button"
+        class="tap-scale mt-5 w-full py-3 rounded-full bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-semibold"
+      >
+        Chiudi
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SCRIPT COMPLETO DEL SITO
+       =================================================================== -->
+  <script>
+    /* =====================================================================
+       CONFIGURAZIONE CONTATTO WHATSAPP
+       ===================================================================== */
+    const WHATSAPP_NUMBER = "393349098287";
+
+    function openWhatsApp(message) {
+      const encoded = encodeURIComponent(message || "Ciao Alessandro, vorrei informazioni sui tuoi percorsi.");
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    /* =====================================================================
+       1. GESTIONE INTELLIGENTE FOTO (Riconosce .jpeg, .jpg, .png e maiuscole)
+       ===================================================================== */
+    function compressImageToDataUrl(file, maxDimension = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Errore lettura file"));
+        reader.onload = () => {
+          const tempImg = new Image();
+          tempImg.onerror = () => reject(new Error("Immagine non valida"));
+          tempImg.onload = () => {
+            let { width, height } = tempImg;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return resolve(reader.result);
+            ctx.drawImage(tempImg, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          tempImg.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function initPhotoSlot({ imgId, pickerId, inputId, storageKey, candidates = [], fallbackUrl = "" }) {
+      const img = document.getElementById(imgId);
+      const picker = pickerId ? document.getElementById(pickerId) : null;
+      const input = inputId ? document.getElementById(inputId) : null;
+      if (!img) return;
+
+      let candidateIndex = 0;
+
+      function hidePicker() {
+        if (picker) picker.classList.add("hidden");
+      }
+
+      function showFallbackOrSaved() {
+        img.onerror = null;
+        img.onload = null;
+
+        // Se i file nella cartella img/ non esistono (es. nell'anteprima in chat), usa eventuale foto salvata in locale
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (saved) {
+            img.src = saved;
+            hidePicker();
+            return;
+          }
+        } catch (err) {
+          // Ignora se localStorage non è disponibile
+        }
+
+        if (fallbackUrl) {
+          img.src = fallbackUrl;
+        }
+        if (picker) picker.classList.remove("hidden");
+      }
+
+      function tryNextCandidate() {
+        candidateIndex += 1;
+        if (candidateIndex < candidates.length) {
+          delete img.dataset.loadFailed;
+          img.src = candidates[candidateIndex];
+        } else {
+          showFallbackOrSaved();
+        }
+      }
+
+      img.onload = () => {
+        if (img.naturalWidth > 0) {
+          delete img.dataset.loadFailed;
+          hidePicker();
+        }
+      };
+
+      img.onerror = () => {
+        tryNextCandidate();
+      };
+
+      // Se il primo formato ha già dato errore prima dell'avvio dello script, prova subito il formato successivo
+      if (img.dataset.loadFailed === "1" || (img.complete && img.naturalWidth === 0)) {
+        tryNextCandidate();
+      } else if (img.complete && img.naturalWidth > 0) {
+        delete img.dataset.loadFailed;
+        hidePicker();
+      }
+
+      // Caricamento manuale solo per test in anteprima
+      if (input) {
+        input.addEventListener("change", async (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          try {
+            const dataUrl = await compressImageToDataUrl(file);
+            img.onerror = null;
+            img.onload = null;
+            img.src = dataUrl;
+            hidePicker();
+            try {
+              localStorage.setItem(storageKey, dataUrl);
+            } catch (quotaErr) {
+              // Ignora se lo spazio localStorage è pieno
+            }
+          } catch (err) {
+            img.onerror = null;
+            img.onload = null;
+            img.src = URL.createObjectURL(file);
+            hidePicker();
+          }
+        });
+      }
+    }
+
+    initPhotoSlot({
+      imgId: "hero-main-img",
+      pickerId: "hero-photo-picker",
+      inputId: "hero-photo-input",
+      storageKey: "am_pt_photo_hero",
+      candidates: [
+        "img/Alessandro-hero.jpeg",
+        "img/alessandro-hero.jpeg",
+        "img/Alessandro-hero.jpg",
+        "img/alessandro-hero.jpg",
+        "img/Alessandro-hero.png",
+        "img/alessandro-hero.png",
+        "img/Alessandro-hero.JPEG",
+        "img/alessandro-hero.JPEG",
+        "img/Alessandro-hero.JPG",
+        "img/alessandro-hero.JPG",
+        "img/Alessandro-hero.PNG",
+        "img/alessandro-hero.PNG",
+        "img/alessandro-hero.webp"
+      ],
+      fallbackUrl: "https://placehold.co/900x900/18181B/F5E6EB?text=Alessandro+Morelli"
+    });
+
+    initPhotoSlot({
+      imgId: "pd-1-img",
+      pickerId: "pd-1-picker",
+      inputId: "pd-1-input",
+      storageKey: "am_pt_photo_pd1",
+      candidates: [
+        "img/prima-dopo-1.jpeg",
+        "img/prima-dopo-1.jpg",
+        "img/prima-dopo-1.png",
+        "img/prima-dopo-1.JPEG",
+        "img/prima-dopo-1.JPG",
+        "img/prima-dopo-1.PNG",
+        "img/prima-dopo-1.webp"
+      ],
+      fallbackUrl: "https://placehold.co/800x1000/F1ECE6/9E103D?text=Prima+%26+Dopo+01"
+    });
+
+    initPhotoSlot({
+      imgId: "pd-2-img",
+      pickerId: "pd-2-picker",
+      inputId: "pd-2-input",
+      storageKey: "am_pt_photo_pd2",
+      candidates: [
+        "img/prima-dopo-2.jpeg",
+        "img/prima-dopo-2.jpg",
+        "img/prima-dopo-2.png",
+        "img/prima-dopo-2.JPEG",
+        "img/prima-dopo-2.JPG",
+        "img/prima-dopo-2.PNG",
+        "img/prima-dopo-2.webp"
+      ],
+      fallbackUrl: "https://placehold.co/800x1000/F1ECE6/9E103D?text=Prima+%26+Dopo+02"
+    });
+
+    initPhotoSlot({
+      imgId: "pd-3-img",
+      pickerId: "pd-3-picker",
+      inputId: "pd-3-input",
+      storageKey: "am_pt_photo_pd3",
+      candidates: [
+        "img/prima-dopo-3.jpeg",
+        "img/prima-dopo-3.jpg",
+        "img/prima-dopo-3.png",
+        "img/prima-dopo-3.JPEG",
+        "img/prima-dopo-3.JPG",
+        "img/prima-dopo-3.PNG",
+        "img/prima-dopo-3.webp"
+      ],
+      fallbackUrl: "https://placehold.co/800x1000/F1ECE6/9E103D?text=Prima+%26+Dopo+03"
+    });
+
+    /* =====================================================================
+       2. SELETTORE INTERATTIVO "IL TUO TRAGUARDO"
+       (Nessun riferimento a numero di sedute, durata o luogo di allenamento)
+       ===================================================================== */
+    const GOALS = {
+      tonificazione: {
+        badge: "Armonia & Compattezza",
+        title: "Percorso Tonificazione",
+        description:
+          "Per vederti più soda, definita e proporzionata, valorizzando le tue forme senza gonfiare le gambe e senza diete restrittive.",
+        points: [
+          "Studio della tua morfologia per scegliere gli esercizi davvero utili",
+          "Lavoro mirato su glutei, gambe, addome e parte superiore",
+          "Progressione graduale che mantiene alta la motivazione"
+        ],
+        waMessage: "Ciao Alessandro, vorrei informazioni per iniziare un percorso di Tonificazione."
+      },
+      dimagrimento: {
+        badge: "Ricomposizione & Leggerezza",
+        title: "Percorso Dimagrimento",
+        description:
+          "Per asciugare il corpo preservando il tono muscolare, evitare l'effetto svuotato e sentirti più energica ogni giorno.",
+        points: [
+          "Allenamento metabolico intelligente, mai estenuante",
+          "Attenzione alla circolazione e al controllo della ritenzione",
+          "Ritmo sostenibile da mantenere nel tempo senza stress"
+        ],
+        waMessage: "Ciao Alessandro, vorrei informazioni per iniziare un percorso di Dimagrimento e Ricomposizione."
+      },
+      massa: {
+        badge: "Forme & Forza",
+        title: "Aumento Massa & Glutei",
+        description:
+          "Per costruire forme piene, glutei più forti e un fisico armonico e femminile con una tecnica pulita e progressioni mirate.",
+        points: [
+          "Focus biomeccanico specifico su glutei e catena posteriore",
+          "Carichi calibrati per crescere nei punti giusti con proporzione",
+          "Check costanti sull'esecuzione per lavorare sempre al meglio"
+        ],
+        waMessage: "Ciao Alessandro, vorrei informazioni per un percorso dedicato ad Aumento Massa e Glutei."
+      },
+      ripartenza: {
+        badge: "Sostenibilità & Costanza",
+        title: "Ripartenza su Misura",
+        description:
+          "Pensato per chi è ferma da tempo o ha giornate molto piene e vuole ricominciare con un programma realistico e gestibile.",
+        points: [
+          "Avvio graduale per ritrovare fiato, mobilità ed energia",
+          "Scheda chiara e organizzata intorno alla tua vita reale",
+          "Supporto costante per trasformare l'allenamento in un'abitudine"
+        ],
+        waMessage: "Ciao Alessandro, vorrei ripartire ad allenarmi con un percorso adatto ai miei ritmi."
+      }
+    };
+
+    function renderGoalCard(goalKey) {
+      const container = document.getElementById("goal-card");
+      const data = GOALS[goalKey];
+      if (!container || !data) return;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center">
+          <div class="md:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-blush text-berry text-[10px] font-semibold uppercase tracking-[0.15em]">
+              ${data.badge}
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mt-2.5">
+              ${data.title}
+            </h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              ${data.description}
+            </p>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-charcoal/90">
+              ${data.points
+                .map(
+                  (point) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-berry mt-2 shrink-0"></span>
+                    <span>${point}</span>
+                  </li>
+                `
+                )
+                .join("")}
+            </ul>
+          </div>
+
+          <div class="md:col-span-5 bg-ivory rounded-2xl border border-hairline p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-berry">Approccio 1:1</p>
+              <p class="font-serif text-base sm:text-lg font-semibold text-charcoal mt-1">
+                Costruito intorno a te
+              </p>
+              <p class="mt-1.5 text-xs text-muted leading-relaxed">
+                Ogni dettaglio viene calibrato sulle tue esigenze reali durante il nostro confronto iniziale. Nessuna dieta restrittiva.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="goal-wa-btn"
+              class="tap-scale mt-4 w-full py-3 px-4 rounded-full bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-semibold shadow-sm"
+            >
+              Parliamone su WhatsApp
+            </button>
+          </div>
+        </div>
+      `;
+
+      const goalWaBtn = document.getElementById("goal-wa-btn");
+      if (goalWaBtn) {
+        goalWaBtn.addEventListener("click", () => openWhatsApp(data.waMessage));
+      }
+    }
+
+    const goalTabs = document.querySelectorAll(".goal-tab");
+    goalTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const selectedKey = tab.getAttribute("data-goal");
+        goalTabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.setAttribute("aria-selected", String(isActive));
+          btn.classList.toggle("bg-berry", isActive);
+          btn.classList.toggle("text-white", isActive);
+          btn.classList.toggle("border-berry", isActive);
+          btn.classList.toggle("shadow-sm", isActive);
+          btn.classList.toggle("bg-white", !isActive);
+          btn.classList.toggle("text-charcoal", !isActive);
+          btn.classList.toggle("border-hairline", !isActive);
+        });
+        renderGoalCard(selectedKey);
+      });
+    });
+
+    // Stato iniziale
+    renderGoalCard("tonificazione");
+
+    /* =====================================================================
+       3. MENU MOBILE HAMBURGER
+       ===================================================================== */
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuIconOpen = document.getElementById("menu-icon-open");
+    const menuIconClose = document.getElementById("menu-icon-close");
+
+    function setMobileMenuOpen(isOpen) {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      mobileMenu.classList.toggle("hidden", !isOpen);
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      if (menuIconOpen) menuIconOpen.classList.toggle("hidden", isOpen);
+      if (menuIconClose) menuIconClose.classList.toggle("hidden", !isOpen);
+    }
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const currentlyOpen = !mobileMenu.classList.contains("hidden");
+        setMobileMenuOpen(!currentlyOpen);
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => setMobileMenuOpen(false));
+      });
+    }
+
+    /* =====================================================================
+       4. BOX INTERATTIVO "DUBBI E PAURE" -> WHATSAPP
+       ===================================================================== */
+    const doubtTextarea = document.getElementById("doubt-textarea");
+    const doubtFeedback = document.getElementById("doubt-feedback");
+    const sendDoubtBtn = document.getElementById("send-doubt-btn");
+
+    document.querySelectorAll(".doubt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if (!doubtTextarea) return;
+        const text = chip.getAttribute("data-doubt") || "";
+        doubtTextarea.value = text;
+        if (doubtFeedback) doubtFeedback.classList.add("hidden");
+
+        document.querySelectorAll(".doubt-chip").forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle("bg-berry", active);
+          c.classList.toggle("text-white", active);
+          c.classList.toggle("border-berry", active);
+          c.classList.toggle("bg-white", !active);
+          c.classList.toggle("text-charcoal", !active);
+          c.classList.toggle("border-hairline", !active);
+        });
+      });
+    });
+
+    if (sendDoubtBtn && doubtTextarea) {
+      sendDoubtBtn.addEventListener("click", () => {
+        const text = doubtTextarea.value.trim();
+        if (!text) {
+          if (doubtFeedback) {
+            doubtFeedback.textContent = "Seleziona un tema qui sopra oppure scrivi il tuo dubbio prima di inviare.";
+            doubtFeedback.classList.remove("hidden");
+          }
+          doubtTextarea.focus();
+          return;
+        }
+        if (doubtFeedback) doubtFeedback.classList.add("hidden");
+        const fullMessage = `Ciao Alessandro, ho visitato il tuo sito e vorrei chiederti una cosa:\n\n"${text}"`;
+        openWhatsApp(fullMessage);
+      });
+    }
+
+    /* =====================================================================
+       5. INDICATORI CAROSELLO SWIPEABLE SU MOBILE
+       ===================================================================== */
+    function bindCarouselDots(carouselId, dotsId) {
+      const carousel = document.getElementById(carouselId);
+      const dotsWrap = document.getElementById(dotsId);
+      if (!carousel || !dotsWrap) return;
+
+      const dots = Array.from(dotsWrap.children);
+      carousel.addEventListener(
+        "scroll",
+        () => {
+          const slides = carousel.querySelectorAll(".carousel-slide");
+          if (!slides.length) return;
+          const slideWidth = slides[0].offsetWidth + 14;
+          const index = Math.min(
+            dots.length - 1,
+            Math.max(0, Math.round(carousel.scrollLeft / slideWidth))
+          );
+          dots.forEach((dot, idx) => {
+            dot.classList.toggle("w-5", idx === index);
+            dot.classList.toggle("bg-berry", idx === index);
+            dot.classList.toggle("w-1.5", idx !== index);
+            dot.classList.toggle("bg-hairline", idx !== index);
+          });
+        },
+        { passive: true }
+      );
+    }
+
+    bindCarouselDots("results-carousel", "results-dots");
+    bindCarouselDots("reviews-carousel", "reviews-dots");
+
+    /* =====================================================================
+       6. BARRA STICKY MOBILE SMART (nascosta in Hero, Dubbi e Footer)
+       ===================================================================== */
+    const stickyBar = document.getElementById("mobile-sticky-bar");
+    const heroSection = document.getElementById("hero");
+    const dubbiSection = document.getElementById("dubbi");
+    const footerSection = document.getElementById("site-footer");
+
+    if (stickyBar && heroSection && dubbiSection && footerSection && "IntersectionObserver" in window) {
+      const visibleMap = { hero: true, dubbi: false, footer: false };
+
+      const updateStickyBar = () => {
+        const shouldHide = visibleMap.hero || visibleMap.dubbi || visibleMap.footer;
+        stickyBar.classList.toggle("translate-y-full", shouldHide);
+        stickyBar.classList.toggle("opacity-0", shouldHide);
+        stickyBar.classList.toggle("pointer-events-none", shouldHide);
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === heroSection) visibleMap.hero = entry.isIntersecting;
+            if (entry.target === dubbiSection) visibleMap.dubbi = entry.isIntersecting;
+            if (entry.target === footerSection) visibleMap.footer = entry.isIntersecting;
+          });
+          updateStickyBar();
+        },
+        { threshold: 0.15 }
+      );
+
+      observer.observe(heroSection);
+      observer.observe(dubbiSection);
+      observer.observe(footerSection);
+    }
+
+    /* =====================================================================
+       7. ANIMAZIONE REVEAL ALLO SCORRIMENTO
+       ===================================================================== */
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealItems.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    /* =====================================================================
+       8. MODALE PRIVACY & COOKIE POLICY
+       ===================================================================== */
+    const legalModal = document.getElementById("legal-modal");
+    const legalModalTitle = document.getElementById("legal-modal-title");
+    const legalModalBody = document.getElementById("legal-modal-body");
+    const legalModalClose = document.getElementById("legal-modal-close");
+    const legalModalOk = document.getElementById("legal-modal-ok");
+
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: "Privacy Policy",
+        html: `
+          <p><strong>Titolare del trattamento:</strong> Alessandro Morelli — Personal Trainer, Empoli (FI), P.IVA 07237260489, email: <a href="mailto:alemorellipt@gmail.com" class="text-berry underline">alemorellipt@gmail.com</a>.</p>
+          <p><strong>Dati raccolti e finalità:</strong> Questo sito ha finalità informativa e non effettua raccolta automatica di dati personali tramite form interni o aree riservate. I dati eventualmente inviati volontariamente dall'utente tramite WhatsApp o posta elettronica vengono trattati esclusivamente per rispondere alle richieste di informazioni sui percorsi di allenamento.</p>
+          <p><strong>Base giuridica e conservazione:</strong> Il trattamento si basa sulla richiesta dell'interessata (art. 6, par. 1, lett. b GDPR). I dati non vengono ceduti a terzi per scopi commerciali e sono conservati solo per il tempo necessario a gestire il contatto.</p>
+          <p><strong>Diritti dell'interessata:</strong> In qualsiasi momento è possibile richiedere l'accesso, la rettifica o la cancellazione dei propri dati scrivendo a <a href="mailto:alemorellipt@gmail.com" class="text-berry underline">alemorellipt@gmail.com</a>.</p>
+        `
+      },
+      cookie: {
+        title: "Cookie Policy",
+        html: `
+          <p><strong>Tipologia di cookie utilizzati:</strong> Questo sito utilizza esclusivamente strumenti tecnici necessari al corretto funzionamento e alla visualizzazione delle pagine. Non vengono installati cookie di profilazione pubblicitaria né tracciamenti di terze parti.</p>
+          <p><strong>Collegamenti a piattaforme esterne:</strong> I pulsanti che rimandano a WhatsApp e ai post su Instagram sono semplici link esterni. Solo cliccando volontariamente su tali link l'utente lascia questo sito e accede ai servizi di terze parti, regolati dalle rispettive informative sulla privacy.</p>
+          <p><strong>Gestione dal browser:</strong> È sempre possibile gestire o disabilitare i cookie direttamente dalle impostazioni del proprio browser.</p>
+        `
+      }
+    };
+
+    function openLegalModal(type) {
+      if (!legalModal || !legalModalTitle || !legalModalBody) return;
+      const content = LEGAL_CONTENT[type] || LEGAL_CONTENT.privacy;
+      legalModalTitle.textContent = content.title;
+      legalModalBody.innerHTML = content.html;
+      legalModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLegalModal() {
+      if (!legalModal) return;
+      legalModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    if (legalModalClose) legalModalClose.addEventListener("click", closeLegalModal);
+    if (legalModalOk) legalModalOk.addEventListener("click", closeLegalModal);
+    if (legalModal) {
+      legalModal.addEventListener("click", (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLegalModal();
+    });
+
+    // Anno corrente nel footer
+    const yearEl = document.getElementById("current-year");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+  </script>
+</body>
+</html>
